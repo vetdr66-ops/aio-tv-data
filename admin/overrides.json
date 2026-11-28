@@ -1793,8 +1793,8 @@
             "regional",
             "public"
           ],
-          "stream_url": null,
-          "format": null,
+          "stream_url": "https://live.eu-north-1b.cf.dmcdn.net/sec2(vmVoEGcnahMtAXvMIyQLt6KX_SgnqypcJZZZFEa2Q-hZeqTZJvBtW3WtBId_n7Rj0HcMhuypHAHfUMcFcX3nMwvJ-LCD5JbA-PidUJ6Oy0lrZ6g7d_yY8NPQA7fxHDc0qKHnsMNU2tauqPGnDxF7JixaBcV-gk_fDxVtdl0szOEBLc4LoKqeopVHTYuswXsG)/dm/3/x8n6ebs/s/live-aac-64.m3u8",
+          "format": "",
           "source": "National Media Authority / Egyptian Regional Radio Network",
           "source_url": "https://www.maspero.eg/",
           "status": "discovery_only_stream_and_commercial_rights_unverified",
@@ -2675,6 +2675,12 @@
       "station_id": "EG_MATROUH_LOCAL",
       "action": "edit",
       "changed_at": "2026-11-28T12:42:54.129Z"
+    },
+    {
+      "catalog": "radio_arabic_quran",
+      "station_id": "EG_GREATER_CAIRO_LOCAL",
+      "action": "edit",
+      "changed_at": "2026-11-28T13:09:13.655Z"
     }
   ]
 }
