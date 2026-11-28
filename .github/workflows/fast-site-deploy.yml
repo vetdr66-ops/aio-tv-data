@@ -11,6 +11,7 @@ on:
       - 'admin/overrides.json'
       - 'public/radio/**'
       - 'scripts/build_radio.py'
+      - 'cameras/**'
 
 concurrency:
   group: aio-tv-pages-fast-${{ github.ref }}
@@ -41,6 +42,7 @@ jobs:
         run: |
           mkdir -p public/cameras
           cp -a cameras/. public/cameras/
+          test -s public/cameras/catalog.json
           test -s public/cameras/global-index.json
 
       - name: Preserve latest stream health reports
