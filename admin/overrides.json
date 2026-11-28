@@ -2026,7 +2026,7 @@
             "talk",
             "public"
           ],
-          "stream_url": "https://live.eu-north-1a.cf.dmcdn.net/sec2(R-JoIRZbC4tWuBmkA1Favrdet_Ub6_vWm0Z2GmKqVmVkZgmtoeVXg4lO5l4Kbvv1kWjlXEbjveI3trU5E6WnVx1NUugpXHMWc_fhbsrW4PWlnN7fQp1NMZhwHok5XspGnIdjoWneGIvqmpYIPQhobtiGwKKVVEzEzR1kNFgFeldTR7hZJyfbekQ_yzcrh2Qy)/dm/3/x8n6dqq/s/live-aac-64.m3u8",
+          "stream_url": "http://ph.phantomsw.com:8000/sooty.ogg",
           "format": "HLS (AAC)",
           "source": "User-provided Dailymotion HLS stream; associated station page: Maspero",
           "source_url": "https://www.maspero.eg/",
@@ -2687,6 +2687,12 @@
       "station_id": "EG_MIDDLE_EAST_RADIO",
       "action": "edit",
       "changed_at": "2026-11-28T13:57:40.283Z"
+    },
+    {
+      "catalog": "radio_arabic_quran",
+      "station_id": "EG_SAWT_AL_ARAB",
+      "action": "edit",
+      "changed_at": "2026-11-28T14:00:23.015Z"
     }
   ]
 }
