@@ -268,7 +268,7 @@ function bindRadioControls(){
 /* Ads placements and revenue management: stored in the existing authenticated overrides document. */
 let adsOverrides=null,adsFileSha=null,adsData=null,adsLoadPromise=null,selectedAdsPlacementId=null;
 function adsMarkup(){
- return \`
+ return `
  <section class="panel ads-panel">
   <div class="ads-toolbar"><div><h2>مواضع ووحدات الإعلانات</h2><p>إدارة إعدادات مواضع الإعلانات داخل التطبيق. الحفظ يتم في ملف الإدارة عبر Worker وبجلسة Bearer.</p></div><button class="radio-primary" id="adsAddPlacement" type="button">إضافة موضع</button></div>
   <div class="ads-kpis"><div><strong id="adsPlacementCount">—</strong><span>إجمالي المواضع</span></div><div><strong id="adsActiveCount">—</strong><span>مواضع مفعّلة</span></div><div><strong id="adsRecordedRevenue">—</strong><span>إيراد مسجّل (جنيه)</span></div><div><strong id="adsMonthRevenue">—</strong><span>إيراد الشهر الحالي (جنيه)</span></div></div>
@@ -297,7 +297,7 @@ function adsMarkup(){
    <label>الشهر<input id="adsRevenueMonth" type="month"></label><label>الشبكة / المصدر<input id="adsRevenueProvider" placeholder="AdMob / تقرير يدوي"></label><label>المبلغ بالجنيه المصري<input id="adsRevenueAmount" type="number" min="0" step="0.01" placeholder="0.00"></label><label class="ads-wide">ملاحظة / مرجع التقرير<input id="adsRevenueNote" placeholder="اختياري"></label><button class="radio-primary" id="adsAddRevenue" type="button">تسجيل الإيراد</button>
   </div>
   <div class="ads-table-wrap"><table class="ads-table"><thead><tr><th>الفترة</th><th>المصدر</th><th>المبلغ (جنيه)</th><th>الملاحظة</th><th>الإجراء</th></tr></thead><tbody id="adsRevenueRows"><tr><td colspan="5">لا توجد سجلات إيراد بعد.</td></tr></tbody></table></div>
- </section>\`;
+ </section>`;
 }
 function adsDefaultData(){return {placements:[],revenue:[],audit:[]}}
 function adsStatus(message){const node=document.getElementById("adsStatus");if(node)node.textContent=message}
@@ -347,7 +347,7 @@ async function adsSavePlacement(){
  const value=id=>document.getElementById(id).value.trim(),id=value("adsPlacementId"),name=value("adsPlacementName"),screen=value("adsPlacementScreen"),unit=value("adsPlacementUnit");
  if(!/^[A-Za-z0-9_-]+$/.test(id))return adsStatus("معرّف الموضع مطلوب ويقبل الحروف الإنجليزية والأرقام والشرطة فقط.");
  if(!name||!screen)return adsStatus("أدخل اسم الموضع ومكان عرضه.");
- if(unit&&!/^ca-app-pub-|^https?:\\/\\//i.test(unit))return adsStatus("تحقق من معرّف الوحدة الإعلانية أو الرابط.");
+ if(unit&&!/^ca-app-pub-|^https?:\/\//i.test(unit))return adsStatus("تحقق من معرّف الوحدة الإعلانية أو الرابط.");
  const index=adsData.placements.findIndex(p=>p.id===(selectedAdsPlacementId||id));if(index<0&&adsData.placements.some(p=>p.id===id))return adsStatus("معرّف الموضع موجود بالفعل.");
  const old=index>=0?{...adsData.placements[index]}:null;
  const item={id,name,screen,platform:document.getElementById("adsPlacementPlatform").value,format:document.getElementById("adsPlacementFormat").value,provider:value("adsPlacementProvider"),unit_id:unit,notes:value("adsPlacementNotes"),enabled:document.getElementById("adsPlacementEnabled").checked,updated_at:new Date().toISOString()};
