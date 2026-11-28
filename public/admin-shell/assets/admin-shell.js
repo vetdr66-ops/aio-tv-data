@@ -26,7 +26,7 @@ function dashboardMarkup(){return `
     <article class="overview-card"><div class="card-icon">▥</div><strong>التقارير ومراقبة النظام</strong><small>مؤشرات الأداء وسجل العمليات وصحة الخدمات.</small></article>
   </div>
   <section class="panel"><h2>حالة تجهيز اللوحة</h2><p>يتم ربط الأقسام تدريجيًا. لا تُعرض إحصائيات إلا بعد تحميل بيانات القسم الفعلية والتحقق منها.</p></section>`;}
-function sectionMarkup(key){const section=sections[key];if(key==="dashboard")return dashboardMarkup();if(key==="radios")return radioMarkup();if(key==="cameras")return `<section class="panel camera-panel"><h2>ملخص الكاميرات ومصادر البيانات</h2><p id="cameraSectionSummary">جارٍ تحميل بيانات الكاميرات...</p><div class="camera-stats"><div><strong id="cameraVideoCount">—</strong><span>فيديو مباشر HLS / MJPEG / MP4</span></div><div><strong id="cameraSnapshotCount">—</strong><span>صور ثابتة JPEG / PNG</span></div><div><strong id="cameraCountryCount">—</strong><span>الدول</span></div><div><strong id="cameraActiveSources">—</strong><span>مصادر API نشطة</span></div><div><strong id="cameraPendingSources">—</strong><span>مصادر API معلّقة</span></div></div><div class="camera-health" id="cameraHealthSummary">تقرير فحص الكاميرات غير متاح حاليًا.</div><p class="camera-note">الأعداد أعلاه من كتالوج الكاميرات. الصور الثابتة ليست بث فيديو، والمصادر المعلّقة لا تُعد مصادر نشطة. هذا القسم للعرض فقط ولا يغيّر الكتالوج أو روابط الكاميرات أو آلية الفحص.</p></section>`;return `<div class="placeholder"><div class="placeholder-icon">${section.icon}</div><h2>${section.title}</h2><p>${section.description}</p><span class="note">هذا القسم ضمن خطة التنفيذ — لم يتم ربط وظائفه أو بياناته بعد.</span></div>`;}
+function sectionMarkup(key){const section=sections[key];if(key==="dashboard")return dashboardMarkup();if(key==="radios")return radioMarkup();if(key==="ads")return adsMarkup();if(key==="cameras")return `<section class="panel camera-panel"><h2>ملخص الكاميرات ومصادر البيانات</h2><p id="cameraSectionSummary">جارٍ تحميل بيانات الكاميرات...</p><div class="camera-stats"><div><strong id="cameraVideoCount">—</strong><span>فيديو مباشر HLS / MJPEG / MP4</span></div><div><strong id="cameraSnapshotCount">—</strong><span>صور ثابتة JPEG / PNG</span></div><div><strong id="cameraCountryCount">—</strong><span>الدول</span></div><div><strong id="cameraActiveSources">—</strong><span>مصادر API نشطة</span></div><div><strong id="cameraPendingSources">—</strong><span>مصادر API معلّقة</span></div></div><div class="camera-health" id="cameraHealthSummary">تقرير فحص الكاميرات غير متاح حاليًا.</div><p class="camera-note">الأعداد أعلاه من كتالوج الكاميرات. الصور الثابتة ليست بث فيديو، والمصادر المعلّقة لا تُعد مصادر نشطة. هذا القسم للعرض فقط ولا يغيّر الكتالوج أو روابط الكاميرات أو آلية الفحص.</p></section>`;return `<div class="placeholder"><div class="placeholder-icon">${section.icon}</div><h2>${section.title}</h2><p>${section.description}</p><span class="note">هذا القسم ضمن خطة التنفيذ — لم يتم ربط وظائفه أو بياناته بعد.</span></div>`;}
 
 const tvFrameWrap=document.getElementById("tvFrameWrap");
 let tvFrameSessionSent=false;
@@ -75,6 +75,10 @@ function navigate(key){
    bindRadioControls();
    renderRadioDashboardSummary();
    loadRadioAdminData();
+  }
+  if(key==="ads"){
+   bindAdsControls();
+   loadAdsAdminData();
   }
  }
  document.querySelectorAll(".nav-item").forEach(button=>button.classList.toggle("active",button.dataset.section===key));
@@ -258,6 +262,115 @@ function bindRadioControls(){
  document.getElementById("radioAddButton")?.addEventListener("click",addRadio);
  document.getElementById("radioSaveButton")?.addEventListener("click",saveRadio);
  document.getElementById("radioCancelButton")?.addEventListener("click",resetRadioEditor);
+}
+
+
+/* Ads placements and revenue management: stored in the existing authenticated overrides document. */
+let adsOverrides=null,adsFileSha=null,adsData=null,adsLoadPromise=null,selectedAdsPlacementId=null;
+function adsMarkup(){
+ return \`
+ <section class="panel ads-panel">
+  <div class="ads-toolbar"><div><h2>مواضع ووحدات الإعلانات</h2><p>إدارة إعدادات مواضع الإعلانات داخل التطبيق. الحفظ يتم في ملف الإدارة عبر Worker وبجلسة Bearer.</p></div><button class="radio-primary" id="adsAddPlacement" type="button">إضافة موضع</button></div>
+  <div class="ads-kpis"><div><strong id="adsPlacementCount">—</strong><span>إجمالي المواضع</span></div><div><strong id="adsActiveCount">—</strong><span>مواضع مفعّلة</span></div><div><strong id="adsRecordedRevenue">—</strong><span>إيراد مسجّل (جنيه)</span></div><div><strong id="adsMonthRevenue">—</strong><span>إيراد الشهر الحالي (جنيه)</span></div></div>
+  <div class="ads-info">الإيرادات هنا سجلات يدوية وليست قراءة مباشرة من AdMob أو أي شبكة إعلانية. لا يتم عرض أرباح غير موثقة.</div>
+  <div class="ads-table-wrap"><table class="ads-table"><thead><tr><th>الموضع</th><th>الشاشة / المنصة</th><th>الشبكة والوحدة</th><th>النوع</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="adsPlacementRows"><tr><td colspan="6">جارٍ تحميل الإعدادات...</td></tr></tbody></table></div>
+  <p class="ads-status" id="adsStatus" role="status">يتم تحميل بيانات الإعلانات...</p>
+ </section>
+ <section class="panel ads-editor" id="adsPlacementEditor" hidden>
+  <div class="ads-toolbar"><h2 id="adsEditorTitle">إضافة موضع إعلان</h2><span class="ads-muted">معرّف الموضع ثابت بعد الإنشاء.</span></div>
+  <div class="ads-form-grid">
+   <label>معرّف الموضع<input id="adsPlacementId" autocomplete="off" placeholder="home_banner"></label>
+   <label>اسم الموضع<input id="adsPlacementName" autocomplete="off" placeholder="بانر الصفحة الرئيسية"></label>
+   <label>مكان العرض<input id="adsPlacementScreen" autocomplete="off" placeholder="home / live_player / details"></label>
+   <label>المنصة<select id="adsPlacementPlatform"><option value="android">Android</option><option value="android_tv">Android TV</option><option value="all">كل المنصات</option></select></label>
+   <label>نوع الإعلان<select id="adsPlacementFormat"><option value="banner">Banner</option><option value="interstitial">Interstitial</option><option value="rewarded">Rewarded</option><option value="native">Native</option><option value="app_open">App Open</option></select></label>
+   <label>الشبكة / المزوّد<input id="adsPlacementProvider" autocomplete="off" placeholder="AdMob"></label>
+   <label class="ads-wide">معرّف الوحدة الإعلانية<input id="adsPlacementUnit" autocomplete="off" placeholder="ca-app-pub-..."></label>
+   <label class="ads-wide">ملاحظات<input id="adsPlacementNotes" autocomplete="off"></label>
+   <label class="ads-enabled"><input id="adsPlacementEnabled" type="checkbox" checked> الموضع مفعّل</label>
+  </div>
+  <div class="ads-editor-actions"><button class="radio-primary" id="adsSavePlacement" type="button">حفظ الموضع</button><button class="radio-secondary" id="adsCancelPlacement" type="button">إلغاء</button></div>
+ </section>
+ <section class="panel ads-revenue-panel">
+  <div class="ads-toolbar"><div><h2>تسجيل الإيرادات</h2><p>أدخل قيمة الإيراد الفعلية من تقرير شبكة الإعلانات مع الفترة والمصدر.</p></div></div>
+  <div class="ads-revenue-form">
+   <label>الشهر<input id="adsRevenueMonth" type="month"></label><label>الشبكة / المصدر<input id="adsRevenueProvider" placeholder="AdMob / تقرير يدوي"></label><label>المبلغ بالجنيه المصري<input id="adsRevenueAmount" type="number" min="0" step="0.01" placeholder="0.00"></label><label class="ads-wide">ملاحظة / مرجع التقرير<input id="adsRevenueNote" placeholder="اختياري"></label><button class="radio-primary" id="adsAddRevenue" type="button">تسجيل الإيراد</button>
+  </div>
+  <div class="ads-table-wrap"><table class="ads-table"><thead><tr><th>الفترة</th><th>المصدر</th><th>المبلغ (جنيه)</th><th>الملاحظة</th><th>الإجراء</th></tr></thead><tbody id="adsRevenueRows"><tr><td colspan="5">لا توجد سجلات إيراد بعد.</td></tr></tbody></table></div>
+ </section>\`;
+}
+function adsDefaultData(){return {placements:[],revenue:[],audit:[]}}
+function adsStatus(message){const node=document.getElementById("adsStatus");if(node)node.textContent=message}
+function adsRender(){
+ if(!adsData)return;
+ const placements=Array.isArray(adsData.placements)?adsData.placements:[],revenue=Array.isArray(adsData.revenue)?adsData.revenue:[];
+ const currentMonth=new Date().toISOString().slice(0,7);
+ const total=revenue.reduce((sum,r)=>sum+Number(r.amount||0),0),month=revenue.filter(r=>r.month===currentMonth).reduce((sum,r)=>sum+Number(r.amount||0),0);
+ const metrics={adsPlacementCount:placements.length,adsActiveCount:placements.filter(p=>p.enabled===true).length,adsRecordedRevenue:total.toLocaleString("en-EG",{minimumFractionDigits:2,maximumFractionDigits:2}),adsMonthRevenue:month.toLocaleString("en-EG",{minimumFractionDigits:2,maximumFractionDigits:2})};
+ Object.entries(metrics).forEach(([id,value])=>{const n=document.getElementById(id);if(n)n.textContent=value});
+ const rows=document.getElementById("adsPlacementRows");
+ if(rows){
+  rows.innerHTML=placements.map(p=>'<tr><td><strong>'+radioEscape(p.name||p.id)+'</strong><small>'+radioEscape(p.id)+'</small></td><td>'+radioEscape(p.screen||"—")+'<small>'+radioEscape(p.platform||"—")+'</small></td><td>'+radioEscape(p.provider||"—")+'<small>'+radioEscape(p.unit_id||"لم يُحدد")+'</small></td><td>'+radioEscape(p.format||"—")+'</td><td><span class="ads-state '+(p.enabled?"on":"off")+'">'+(p.enabled?"مفعّل":"متوقف")+'</span></td><td><div class="radio-row-actions"><button type="button" data-ads-edit="'+radioEscape(p.id)+'">تعديل</button><button type="button" data-ads-toggle="'+radioEscape(p.id)+'">'+(p.enabled?"تعطيل":"تفعيل")+'</button><button type="button" class="delete" data-ads-delete="'+radioEscape(p.id)+'">حذف</button></div></td></tr>').join("")||'<tr><td colspan="6">لا توجد مواضع إعلانية. أضف أول موضع للبدء.</td></tr>';
+  rows.querySelectorAll("[data-ads-edit]").forEach(b=>b.addEventListener("click",()=>adsEditPlacement(b.dataset.adsEdit)));
+  rows.querySelectorAll("[data-ads-toggle]").forEach(b=>b.addEventListener("click",()=>adsTogglePlacement(b.dataset.adsToggle)));
+  rows.querySelectorAll("[data-ads-delete]").forEach(b=>b.addEventListener("click",()=>adsDeletePlacement(b.dataset.adsDelete)));
+ }
+ const revenueRows=document.getElementById("adsRevenueRows");
+ if(revenueRows){
+  revenueRows.innerHTML=revenue.slice().sort((a,b)=>String(b.month).localeCompare(String(a.month))).map(r=>'<tr><td>'+radioEscape(r.month||"—")+'</td><td>'+radioEscape(r.provider||"—")+'</td><td>'+Number(r.amount||0).toLocaleString("en-EG",{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td>'+radioEscape(r.note||"—")+'</td><td><button type="button" class="delete ads-delete-revenue" data-ads-revenue-delete="'+radioEscape(r.id)+'">حذف</button></td></tr>').join("")||'<tr><td colspan="5">لا توجد سجلات إيراد بعد.</td></tr>';
+  revenueRows.querySelectorAll("[data-ads-revenue-delete]").forEach(b=>b.addEventListener("click",()=>adsDeleteRevenue(b.dataset.adsRevenueDelete)));
+ }
+}
+async function loadAdsAdminData(){
+ if(adsLoadPromise){await adsLoadPromise;adsRender();return}
+ adsLoadPromise=(async()=>{
+  try{
+   const response=await fetch(WORKER+"/github/overrides",{headers:{Accept:"application/json",Authorization:"Bearer "+sessionToken},cache:"no-store"});
+   const result=await response.json().catch(()=>({}));if(!response.ok)throw Error(result.message||result.error||("HTTP "+response.status));
+   adsFileSha=result.sha;adsOverrides=JSON.parse(radioDecode64(result.content));adsData=adsOverrides.ads_revenue||adsDefaultData();
+   if(!Array.isArray(adsData.placements)||!Array.isArray(adsData.revenue))adsData=adsDefaultData();
+   adsRender();adsStatus("تم تحميل إعدادات الإعلانات وسجلات الإيراد من ملف الإدارة.");
+  }catch(error){adsStatus("تعذر تحميل بيانات الإعلانات: "+(error.message||String(error)));}
+ })();
+ await adsLoadPromise;
+}
+function adsOpenEditor(){selectedAdsPlacementId=null;["adsPlacementId","adsPlacementName","adsPlacementScreen","adsPlacementProvider","adsPlacementUnit","adsPlacementNotes"].forEach(id=>document.getElementById(id).value="");document.getElementById("adsPlacementPlatform").value="android";document.getElementById("adsPlacementFormat").value="banner";document.getElementById("adsPlacementEnabled").checked=true;document.getElementById("adsPlacementId").disabled=false;document.getElementById("adsEditorTitle").textContent="إضافة موضع إعلان";document.getElementById("adsPlacementEditor").hidden=false;document.getElementById("adsPlacementEditor").scrollIntoView({behavior:"smooth",block:"start"});}
+function adsEditPlacement(id){const p=adsData.placements.find(x=>x.id===id);if(!p)return;selectedAdsPlacementId=id;const fields={adsPlacementId:p.id,adsPlacementName:p.name||"",adsPlacementScreen:p.screen||"",adsPlacementProvider:p.provider||"",adsPlacementUnit:p.unit_id||"",adsPlacementNotes:p.notes||""};Object.entries(fields).forEach(([key,value])=>document.getElementById(key).value=value);document.getElementById("adsPlacementPlatform").value=p.platform||"android";document.getElementById("adsPlacementFormat").value=p.format||"banner";document.getElementById("adsPlacementEnabled").checked=p.enabled===true;document.getElementById("adsPlacementId").disabled=true;document.getElementById("adsEditorTitle").textContent="تعديل موضع الإعلان";document.getElementById("adsPlacementEditor").hidden=false;document.getElementById("adsPlacementEditor").scrollIntoView({behavior:"smooth",block:"start"});}
+function adsCloseEditor(){selectedAdsPlacementId=null;document.getElementById("adsPlacementEditor").hidden=true;document.getElementById("adsPlacementId").disabled=false}
+async function adsPersist(action,id){
+ adsOverrides.ads_revenue=adsData;adsData.audit=adsData.audit||[];adsData.audit.push({action,record_id:id,at:new Date().toISOString()});
+ const body={message:"ads revenue "+action+" "+id,content:radioEncode64(JSON.stringify(adsOverrides,null,2)+"\n"),sha:adsFileSha};
+ const response=await fetch(WORKER+"/github/overrides",{method:"PUT",headers:{Accept:"application/json","Content-Type":"application/json",Authorization:"Bearer "+sessionToken},body:JSON.stringify(body)});
+ const result=await response.json().catch(()=>({}));if(!response.ok)throw Error(result.message||result.error||("HTTP "+response.status));adsFileSha=result.sha;
+}
+async function adsSavePlacement(){
+ const value=id=>document.getElementById(id).value.trim(),id=value("adsPlacementId"),name=value("adsPlacementName"),screen=value("adsPlacementScreen"),unit=value("adsPlacementUnit");
+ if(!/^[A-Za-z0-9_-]+$/.test(id))return adsStatus("معرّف الموضع مطلوب ويقبل الحروف الإنجليزية والأرقام والشرطة فقط.");
+ if(!name||!screen)return adsStatus("أدخل اسم الموضع ومكان عرضه.");
+ if(unit&&!/^ca-app-pub-|^https?:\\/\\//i.test(unit))return adsStatus("تحقق من معرّف الوحدة الإعلانية أو الرابط.");
+ const index=adsData.placements.findIndex(p=>p.id===(selectedAdsPlacementId||id));if(index<0&&adsData.placements.some(p=>p.id===id))return adsStatus("معرّف الموضع موجود بالفعل.");
+ const old=index>=0?{...adsData.placements[index]}:null;
+ const item={id,name,screen,platform:document.getElementById("adsPlacementPlatform").value,format:document.getElementById("adsPlacementFormat").value,provider:value("adsPlacementProvider"),unit_id:unit,notes:value("adsPlacementNotes"),enabled:document.getElementById("adsPlacementEnabled").checked,updated_at:new Date().toISOString()};
+ if(index>=0)adsData.placements[index]=item;else adsData.placements.push(item);
+ try{await adsPersist(index>=0?"placement-update":"placement-create",id);adsCloseEditor();adsRender();adsStatus("تم حفظ الموضع في ملف الإدارة.");}
+ catch(error){if(index>=0)adsData.placements[index]=old;else adsData.placements=adsData.placements.filter(p=>p.id!==id);adsRender();adsStatus("فشل الحفظ: "+(error.message||String(error)));}
+}
+async function adsTogglePlacement(id){const p=adsData.placements.find(x=>x.id===id);if(!p)return;const previous=p.enabled;p.enabled=!previous;try{await adsPersist("placement-toggle",id);adsRender();adsStatus("تم تحديث حالة الموضع.");}catch(error){p.enabled=previous;adsRender();adsStatus("فشل تحديث الحالة: "+(error.message||String(error)));}}
+async function adsDeletePlacement(id){const p=adsData.placements.find(x=>x.id===id);if(!p||!confirm("حذف موضع الإعلان «"+p.name+"»؟"))return;adsData.placements=adsData.placements.filter(x=>x.id!==id);try{await adsPersist("placement-delete",id);adsRender();adsStatus("تم حذف الموضع.");}catch(error){adsData.placements.push(p);adsRender();adsStatus("فشل الحذف: "+(error.message||String(error)));}}
+async function adsAddRevenue(){
+ const month=document.getElementById("adsRevenueMonth").value,provider=document.getElementById("adsRevenueProvider").value.trim(),amount=Number(document.getElementById("adsRevenueAmount").value),note=document.getElementById("adsRevenueNote").value.trim();
+ if(!/^\d{4}-\d{2}$/.test(month)||!provider||!Number.isFinite(amount)||amount<0)return adsStatus("أدخل الشهر والمصدر ومبلغًا صحيحًا غير سالب.");
+ const record={id:"rev-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),month,provider,amount,note,created_at:new Date().toISOString()};adsData.revenue.push(record);
+ try{await adsPersist("revenue-add",record.id);document.getElementById("adsRevenueAmount").value="";document.getElementById("adsRevenueNote").value="";adsRender();adsStatus("تم تسجيل الإيراد.");}
+ catch(error){adsData.revenue=adsData.revenue.filter(x=>x.id!==record.id);adsRender();adsStatus("فشل تسجيل الإيراد: "+(error.message||String(error)));}
+}
+async function adsDeleteRevenue(id){const record=adsData.revenue.find(x=>x.id===id);if(!record||!confirm("حذف سجل الإيراد المحدد؟"))return;adsData.revenue=adsData.revenue.filter(x=>x.id!==id);try{await adsPersist("revenue-delete",id);adsRender();adsStatus("تم حذف سجل الإيراد.");}catch(error){adsData.revenue.push(record);adsRender();adsStatus("فشل حذف السجل: "+(error.message||String(error)));}}
+function bindAdsControls(){
+ document.getElementById("adsAddPlacement")?.addEventListener("click",adsOpenEditor);
+ document.getElementById("adsSavePlacement")?.addEventListener("click",adsSavePlacement);
+ document.getElementById("adsCancelPlacement")?.addEventListener("click",adsCloseEditor);
+ document.getElementById("adsAddRevenue")?.addEventListener("click",adsAddRevenue);
+ const month=document.getElementById("adsRevenueMonth");if(month)month.value=new Date().toISOString().slice(0,7);
 }
 
 function requestTvDashboardSummary(){
