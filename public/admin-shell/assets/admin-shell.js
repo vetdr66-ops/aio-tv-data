@@ -111,7 +111,9 @@ async function loadCameraDashboardData(){
  if(cameraLoadPromise)return cameraLoadPromise;
  cameraLoadPromise=(async()=>{
   try{
-   const base=new URL("../cameras/",window.location.href);
+   const adminShellScript=document.querySelector('script[src$="admin-shell.js"]');
+   if(!adminShellScript)throw Error("تعذر تحديد مسار ملف لوحة الإدارة.");
+   const base=new URL("../../cameras/",adminShellScript.src);
    const catalogResponse=await fetch(new URL("catalog.json",base),{cache:"no-store"});
    if(!catalogResponse.ok)throw Error("تعذر تحميل كتالوج الكاميرات (HTTP "+catalogResponse.status+")");
    cameraCatalogSummary=await catalogResponse.json();
