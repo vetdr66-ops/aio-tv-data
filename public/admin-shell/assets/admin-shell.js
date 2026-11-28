@@ -114,8 +114,9 @@ async function loadCameraDashboardData(){
    const adminShellScript=document.querySelector('script[src$="admin-shell.js"]');
    if(!adminShellScript)throw Error("تعذر تحديد مسار ملف لوحة الإدارة.");
    const base=new URL("../../cameras/",adminShellScript.src);
-   const catalogResponse=await fetch(new URL("catalog.json",base),{cache:"no-store"});
-   if(!catalogResponse.ok)throw Error("تعذر تحميل كتالوج الكاميرات (HTTP "+catalogResponse.status+")");
+   const catalogUrl=new URL("catalog.json",base);
+   const catalogResponse=await fetch(catalogUrl,{cache:"no-store"});
+   if(!catalogResponse.ok)throw Error("تعذر تحميل كتالوج الكاميرات (HTTP "+catalogResponse.status+") — URL: "+catalogUrl.href+" — script: "+adminShellScript.src);
    cameraCatalogSummary=await catalogResponse.json();
    cameraLoadError="";
    try{
