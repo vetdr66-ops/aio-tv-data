@@ -2004,7 +2004,7 @@
             "talk",
             "public"
           ],
-          "stream_url": "http://198.244.148.50:8000/sharky.ogg",
+          "stream_url": "http://n12.radiojar.com/8s5u5tpdtwzuv?listen",
           "format": "HLS (AAC)",
           "source": "User-provided working Dailymotion HLS stream; associated station page: Maspero",
           "source_url": "https://www.maspero.eg/",
@@ -2693,6 +2693,12 @@
       "station_id": "EG_SAWT_AL_ARAB",
       "action": "edit",
       "changed_at": "2026-11-28T14:00:23.015Z"
+    },
+    {
+      "catalog": "radio_arabic_quran",
+      "station_id": "EG_MIDDLE_EAST_RADIO",
+      "action": "edit",
+      "changed_at": "2026-11-28T17:25:56.218Z"
     }
   ]
 }
