@@ -18,3 +18,17 @@
 .auth-card button{height:44px;border:0;border-radius:9px;background:#3984f7;color:white;font-weight:700;cursor:pointer}
 .auth-card button:disabled{opacity:.55;cursor:wait}
 #loginStatus{min-height:18px;color:#ffb7bf;font-size:11px;line-height:1.7}
+
+/* Cameras catalog dashboard */
+.camera-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.camera-refresh,.camera-link{border:1px solid var(--line);border-radius:9px;background:#15243a;color:#dce8f8;padding:10px 14px;font-size:12px;text-decoration:none;cursor:pointer}
+.camera-refresh{background:#1b3557;border-color:#315b8c}
+.camera-status{margin:0 0 14px;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#111f32;color:#9fb5d1;font-size:12px;line-height:1.8}
+.camera-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.camera-metric,.camera-panel{border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#15243a,#111d2f)}
+.camera-metric{padding:17px}.camera-metric small{display:block;color:var(--muted);font-size:11px}.camera-metric strong{display:block;font-size:24px;color:#eaf2ff;margin-top:9px}
+.camera-panel{padding:18px;margin-bottom:15px}.camera-panel h2{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:0 0 14px}.camera-panel h2 span{font-size:11px;color:var(--muted)}
+.camera-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.camera-type-grid article,.camera-sources article{padding:14px;border:1px solid var(--line);border-radius:10px;background:#101c2d}.camera-type-grid b,.camera-type-grid strong,.camera-type-grid p,.camera-type-grid a{display:block}.camera-type-grid strong{font-size:22px;margin:8px 0}.camera-type-grid p,.camera-sources span{color:var(--muted);font-size:11px;line-height:1.8}.camera-type-grid a,.camera-sources a{color:#8bbcff;font-size:11px;text-decoration:none}
+.camera-table-wrap{overflow:auto}.camera-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}.camera-table th,.camera-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}.camera-table th{color:#9fb5d1;background:#101c2d}.camera-table td{color:#dce8f8}.camera-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.camera-sources article{display:grid;gap:7px}
+@media(max-width:900px){.camera-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.camera-type-grid,.camera-sources{grid-template-columns:1fr}.camera-metric strong{font-size:20px}}
