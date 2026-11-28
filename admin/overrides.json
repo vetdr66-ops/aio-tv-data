@@ -2004,7 +2004,7 @@
             "talk",
             "public"
           ],
-          "stream_url": "https://live.eu-north-1b.cf.dmcdn.net/sec2(ZSedFQzLMNjLiv-10F-Oo-dlJuC5XxIYpR6DtACW0JhUcKGaEum7QIPRNSOmsIqE9NiVpO7-mEnZh_C0Rp1iaIMNqMIncfaZKx4ftbUc_Q1L-IcdVR_q3z4skfA5EAYL7vTF-Y4Px9e9A3ZKMs0bnC2go_vVUWv0Zt6JCAxR9YfJCdFT6HJ732Z_OQ-s9oBO)/dm/3/x8n6drt/s/live-aac-64.m3u8",
+          "stream_url": "https://live.eu-north-1b.cf.dmcdn.net/sec2(e-UAMwgul1ucbNUYen1beEVVCKlIleR3tkZkOwOkFskq4MMF6jVRVk2B4NEGhu1yivQvLoQZK5Xc5273hf_6kp1hl3QZ7_YyESEShSt6TVL8NfLNCH_oPz8xE8ZFfS-nU4AIYnQdbVmzkFfQNk88aVjy5vB9UzSmFXFBeMurP8Zzq7MOnI73ZiD_h7Hh-XNx)/dm/3/x8n6dt3/s/live-aac-64.m3u8",
           "format": "HLS (AAC)",
           "source": "User-provided working Dailymotion HLS stream; associated station page: Maspero",
           "source_url": "https://www.maspero.eg/",
@@ -2657,6 +2657,12 @@
       "station_id": "EG_MIDDLE_EAST_RADIO",
       "action": "edit",
       "changed_at": "2026-11-28T12:29:26.475Z"
+    },
+    {
+      "catalog": "radio_arabic_quran",
+      "station_id": "EG_MIDDLE_EAST_RADIO",
+      "action": "edit",
+      "changed_at": "2026-11-28T12:31:28.876Z"
     }
   ]
 }
