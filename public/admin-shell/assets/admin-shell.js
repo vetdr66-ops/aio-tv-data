@@ -111,7 +111,7 @@ async function loadCameraDashboardData(){
  if(cameraLoadPromise)return cameraLoadPromise;
  cameraLoadPromise=(async()=>{
   try{
-   const adminShellScript=document.querySelector('script[src$="admin-shell.js"]');
+   const adminShellScript=document.querySelector('script[src*="admin-shell.js"]');
    if(!adminShellScript)throw Error("تعذر تحديد مسار ملف لوحة الإدارة.");
    const base=new URL("../../cameras/",adminShellScript.src);
    const catalogUrl=new URL("catalog.json",base);
