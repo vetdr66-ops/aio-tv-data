@@ -5,6 +5,11 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'scripts/**'
+      - '!scripts/build_radio.py'
+      - 'sources/**'
+      - 'cameras/**'
   schedule:
     - cron: "17 */12 * * *"
 
@@ -35,9 +40,11 @@ jobs:
             mkdir -p public/cameras
             cp -a cameras/. public/cameras/
           fi
+          test -s public/cameras/catalog.json
           test -s public/cameras/global-index.json
 
-      - name: Check channel and camera streams in parallel
+      - name: Check channel and camera streams in parallel (non-blocking)
+        continue-on-error: true
         run: |
           set +e
 
@@ -54,9 +61,28 @@ jobs:
           CAMERA_STATUS=$?
 
           if [ "$CHANNEL_STATUS" -ne 0 ] || [ "$CAMERA_STATUS" -ne 0 ]; then
-            echo "One or more stream health checks failed."
+            echo "::warning::Health checks failed (channels=$CHANNEL_STATUS, cameras=$CAMERA_STATUS); continuing deployment of catalogs and reports."
             exit 1
           fi
+
+      - name: Refresh admin and static sections from latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: latest-main
+          persist-credentials: false
+
+      - name: Preserve latest admin and radio files
+        run: |
+          for section in admin-shell admin radio; do
+            if [ -d "latest-main/public/$section" ]; then
+              mkdir -p "public/$section"
+              cp -a "latest-main/public/$section/." "public/$section/"
+            fi
+          done
+
+      - name: Build managed radio catalogs
+        run: python scripts/build_radio.py
 
       - uses: actions/upload-pages-artifact@v3
         with:
