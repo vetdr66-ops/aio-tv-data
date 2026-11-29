@@ -2712,7 +2712,7 @@
         "provider": "",
         "unit_id": "",
         "notes": "",
-        "enabled": true,
+        "enabled": false,
         "updated_at": "2026-11-29T00:50:46.526Z"
       }
     ],
@@ -2722,6 +2722,11 @@
         "action": "placement-create",
         "record_id": "test_banner_home",
         "at": "2026-11-29T00:50:46.526Z"
+      },
+      {
+        "action": "placement-toggle",
+        "record_id": "test_banner_home",
+        "at": "2026-11-29T00:53:06.726Z"
       }
     ]
   }
