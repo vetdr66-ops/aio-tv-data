@@ -2702,7 +2702,20 @@
     }
   ],
   "ads_revenue": {
-    "placements": [],
+    "placements": [
+      {
+        "id": "home_banner_test",
+        "name": "AIO_TV Test Banner",
+        "screen": "Home أو الرئيسية إن كان متاحًا",
+        "platform": "android",
+        "format": "banner",
+        "provider": "Test أو Custom إن كان متاحًا",
+        "unit_id": "",
+        "notes": "اختبار ربط Flutter مع Worker",
+        "enabled": true,
+        "updated_at": "2026-11-29T07:40:18.888Z"
+      }
+    ],
     "revenue": [],
     "audit": [
       {
@@ -2734,6 +2747,11 @@
         "action": "placement-delete",
         "record_id": "test_banner_home",
         "at": "2026-11-29T01:00:10.664Z"
+      },
+      {
+        "action": "placement-create",
+        "record_id": "home_banner_test",
+        "at": "2026-11-29T07:40:18.889Z"
       }
     ]
   }
