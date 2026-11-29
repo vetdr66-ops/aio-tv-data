@@ -2716,16 +2716,7 @@
         "updated_at": "2026-11-29T00:55:01.430Z"
       }
     ],
-    "revenue": [
-      {
-        "id": "rev-1795913857938-x02tj",
-        "month": "2026-11",
-        "provider": "اختبار",
-        "amount": 125.5,
-        "note": "إيراد تجريبي للتحقق فقط",
-        "created_at": "2026-11-29T00:57:37.938Z"
-      }
-    ],
+    "revenue": [],
     "audit": [
       {
         "action": "placement-create",
@@ -2746,6 +2737,11 @@
         "action": "revenue-add",
         "record_id": "rev-1795913857938-x02tj",
         "at": "2026-11-29T00:57:37.938Z"
+      },
+      {
+        "action": "revenue-delete",
+        "record_id": "rev-1795913857938-x02tj",
+        "at": "2026-11-29T00:59:36.881Z"
       }
     ]
   }
