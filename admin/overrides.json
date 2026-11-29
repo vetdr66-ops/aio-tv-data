@@ -2700,5 +2700,29 @@
       "action": "edit",
       "changed_at": "2026-11-28T17:25:56.218Z"
     }
-  ]
+  ],
+  "ads_revenue": {
+    "placements": [
+      {
+        "id": "test_banner_home",
+        "name": "إعلان تجريبي للرئيسية",
+        "screen": "الشاشة الرئيسية",
+        "platform": "android",
+        "format": "banner",
+        "provider": "",
+        "unit_id": "",
+        "notes": "",
+        "enabled": true,
+        "updated_at": "2026-11-29T00:50:46.526Z"
+      }
+    ],
+    "revenue": [],
+    "audit": [
+      {
+        "action": "placement-create",
+        "record_id": "test_banner_home",
+        "at": "2026-11-29T00:50:46.526Z"
+      }
+    ]
+  }
 }
