@@ -2702,20 +2702,7 @@
     }
   ],
   "ads_revenue": {
-    "placements": [
-      {
-        "id": "test_banner_home",
-        "name": "إعلان تجريبي للرئيسية - معدل",
-        "screen": "الشاشة الرئيسية",
-        "platform": "android",
-        "format": "banner",
-        "provider": "",
-        "unit_id": "",
-        "notes": "",
-        "enabled": false,
-        "updated_at": "2026-11-29T00:55:01.430Z"
-      }
-    ],
+    "placements": [],
     "revenue": [],
     "audit": [
       {
@@ -2742,6 +2729,11 @@
         "action": "revenue-delete",
         "record_id": "rev-1795913857938-x02tj",
         "at": "2026-11-29T00:59:36.881Z"
+      },
+      {
+        "action": "placement-delete",
+        "record_id": "test_banner_home",
+        "at": "2026-11-29T01:00:10.664Z"
       }
     ]
   }
