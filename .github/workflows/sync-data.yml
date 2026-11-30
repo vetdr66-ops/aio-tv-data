@@ -10,6 +10,7 @@ on:
       - '!scripts/build_radio.py'
       - 'sources/**'
       - 'cameras/**'
+      - 'vod/**'
   schedule:
     - cron: "17 */12 * * *"
 
@@ -31,6 +32,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Refresh VOD metadata from TMDB
+        if: ${{ secrets.TMDB_API_KEY != '' }}
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python scripts/update_vod.py
 
       - run: python scripts/build_data.py
 
@@ -80,6 +87,12 @@ jobs:
               cp -a "latest-main/public/$section/." "public/$section/"
             fi
           done
+
+      - name: Publish VOD catalog to Pages output
+        run: |
+          mkdir -p public/vod
+          cp -a vod/. public/vod/
+          python -c "import json; json.load(open('public/vod/catalog.json', encoding='utf-8')); json.load(open('public/vod/sources.json', encoding='utf-8'))"
 
       - name: Build managed radio catalogs
         run: python scripts/build_radio.py
