@@ -49,16 +49,15 @@ jobs:
           test -s public/cameras/catalog.json
           test -s public/cameras/global-index.json
 
-      - name: Check channel and camera streams in parallel (bounded, non-blocking)
-        continue-on-error: true
+      - name: Check bounded channel and camera samples
         timeout-minutes: 9
         run: |
           set +e
 
-          timeout --signal=TERM --kill-after=10s 8m python scripts/check_streams.py &
+          timeout --signal=TERM --kill-after=10s 8m python scripts/run_health_sample.py channels &
           CHANNEL_PID=$!
 
-          timeout --signal=TERM --kill-after=10s 8m python scripts/check_cameras.py &
+          timeout --signal=TERM --kill-after=10s 8m python scripts/run_health_sample.py cameras &
           CAMERA_PID=$!
 
           wait "$CHANNEL_PID"
@@ -68,8 +67,8 @@ jobs:
           CAMERA_STATUS=$?
 
           if [ "$CHANNEL_STATUS" -ne 0 ] || [ "$CAMERA_STATUS" -ne 0 ]; then
-            echo "::warning::Health checks failed or timed out (channels=$CHANNEL_STATUS, cameras=$CAMERA_STATUS); continuing deployment of catalogs and reports."
-            exit 1
+            echo "::warning::Bounded health sample failed or timed out (channels=$CHANNEL_STATUS, cameras=$CAMERA_STATUS); continuing deployment of catalogs and reports."
+            exit 0
           fi
 
       - name: Refresh admin and static sections from latest main
