@@ -13,6 +13,8 @@ on:
       - 'public/radio/**'
       - 'scripts/build_radio.py'
       - 'cameras/**'
+      - 'vod/**'
+      - 'public/vod/**'
 
 concurrency:
   group: aio-tv-pages-fast-${{ github.ref }}
@@ -38,6 +40,12 @@ jobs:
 
       - name: Build managed radio catalogs
         run: python scripts/build_radio.py
+
+      - name: Publish current VOD catalog and sources
+        run: |
+          mkdir -p public/vod
+          cp -a vod/. public/vod/
+          python -c "import json; json.load(open('public/vod/catalog.json', encoding='utf-8')); json.load(open('public/vod/sources.json', encoding='utf-8'))"
 
       - name: Preserve camera catalog in Pages output
         run: |
