@@ -16,7 +16,7 @@ on:
 
 concurrency:
   group: aio-tv-data-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -49,15 +49,16 @@ jobs:
           test -s public/cameras/catalog.json
           test -s public/cameras/global-index.json
 
-      - name: Check channel and camera streams in parallel (non-blocking)
+      - name: Check channel and camera streams in parallel (bounded, non-blocking)
         continue-on-error: true
+        timeout-minutes: 9
         run: |
           set +e
 
-          python scripts/check_streams.py &
+          timeout --signal=TERM --kill-after=10s 8m python scripts/check_streams.py &
           CHANNEL_PID=$!
 
-          python scripts/check_cameras.py &
+          timeout --signal=TERM --kill-after=10s 8m python scripts/check_cameras.py &
           CAMERA_PID=$!
 
           wait "$CHANNEL_PID"
@@ -67,7 +68,7 @@ jobs:
           CAMERA_STATUS=$?
 
           if [ "$CHANNEL_STATUS" -ne 0 ] || [ "$CAMERA_STATUS" -ne 0 ]; then
-            echo "::warning::Health checks failed (channels=$CHANNEL_STATUS, cameras=$CAMERA_STATUS); continuing deployment of catalogs and reports."
+            echo "::warning::Health checks failed or timed out (channels=$CHANNEL_STATUS, cameras=$CAMERA_STATUS); continuing deployment of catalogs and reports."
             exit 1
           fi
 
