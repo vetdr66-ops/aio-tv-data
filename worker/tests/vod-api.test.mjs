@@ -3,6 +3,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import worker from "../index.js";
+import vm from "node:vm";
+import { readFile } from "node:fs/promises";
 
 const originalFetch = globalThis.fetch;
 const catalog = {
@@ -121,4 +123,54 @@ test("source writes enforce the rights status before GitHub commit", async t => 
 test("rejects missing admin session", async () => {
   const response = await worker.fetch(makeRequest("/github/vod/sources", "GET", null), env());
   assert.equal(response.status, 401);
+});
+
+
+test("VOD admin script hooks navigation and binds its controls", async () => {
+  const source = await readFile(
+    new URL("../../public/admin-shell/assets/vod-admin.js", import.meta.url),
+    "utf8"
+  );
+  const elements = new Map();
+  const getElement = id => {
+    if (!elements.has(id)) {
+      elements.set(id, {
+        id, value: id === "vodTypeFilter" ? "all" : "",
+        dataset: {}, hidden: false, disabled: false, textContent: "",
+        innerHTML: "", classList: { toggle() {} },
+        addEventListener() {}, scrollIntoView() {}
+      });
+    }
+    return elements.get(id);
+  };
+  const pageBody = { innerHTML: "", hidden: false };
+  const window = {
+    sectionMarkup: key => "<placeholder:" + key + ">",
+    navigate: key => { pageBody.innerHTML = window.sectionMarkup(key); }
+  };
+  const catalog = { movies: [], series: [] };
+  const sources = { schemaVersion: 1, items: [] };
+  let requests = 0;
+  const context = {
+    window, pageBody, document: { getElementById: getElement },
+    sessionToken: "test-session",
+    radioEncode64: value => Buffer.from(value, "utf8").toString("base64"),
+    radioDecode64: value => Buffer.from(value, "base64").toString("utf8"),
+    fetch: async () => {
+      requests++;
+      const payload = requests === 1 ? catalog : sources;
+      return { ok: true, json: async () => ({
+        sha: "test-sha-" + requests,
+        content: Buffer.from(JSON.stringify(payload), "utf8").toString("base64")
+      }) };
+    }
+  };
+  vm.createContext(context);
+  vm.runInContext(source, context);
+  window.navigate("vod");
+  assert.match(pageBody.innerHTML, /vodAdminRoot/);
+  assert.equal(getElement("vodAdminRoot").dataset.bound, "1");
+  await new Promise(resolve => setTimeout(resolve, 25));
+  assert.equal(requests, 2);
+  assert.match(getElement("vodStatus").textContent, /تم تحميل/);
 });
