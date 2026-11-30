@@ -6,6 +6,7 @@ on:
     branches:
       - main
     paths:
+      - 'public/index.html'
       - 'public/admin-shell/**'
       - 'public/admin/**'
       - 'admin/overrides.json'
