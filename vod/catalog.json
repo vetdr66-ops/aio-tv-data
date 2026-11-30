@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T00:00:00Z",
+  "updatedAt": "2026-12-01T00:00:00Z",
   "region": "EG",
   "metadataSource": "TMDB",
   "movies": [
@@ -174,15 +174,6 @@
       "release_date": "2022-09-13",
       "rating": 4.3,
       "poster": "https://image.tmdb.org/t/p/w500/dNr0mqVSLfIaPlhcmJNRJVzCQBs.jpg"
-    },
-    {
-      "id": 238,
-      "type": "movie",
-      "title": "العرّاب",
-      "overview": "يمتد من عام 1945 إلى عام 1955 ، وهو سرد تاريخي لعائلة جريمة كورليوني الإيطالية الأمريكية الخيالية. عندما ينجو مؤسس عائلة الجريمة المنظمة ، فيتو كورليوني ، بالكاد من محاولة اغتيال ، يتدخل ابنه الأصغر مايكل لرعاية القتلة المحتملين ، ويطلق حملة انتقامية دموية",
-      "release_date": "1972-03-14",
-      "rating": 8.689,
-      "poster": "https://image.tmdb.org/t/p/w500/i0EypgL6f5IUYoTPkzXJGrLBMi7.jpg"
     },
     {
       "id": 238,
