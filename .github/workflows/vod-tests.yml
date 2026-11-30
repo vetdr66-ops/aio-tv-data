@@ -1,0 +1,36 @@
+
+name: VOD safety tests
+on:
+  pull_request:
+    paths:
+      - "worker/**"
+      - "scripts/update_vod.py"
+      - "scripts/tests/**"
+      - "vod/catalog.json"
+      - "vod/sources.json"
+      - ".github/workflows/vod-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - "scripts/update_vod.py"
+      - "scripts/tests/**"
+      - "vod/catalog.json"
+      - "vod/sources.json"
+jobs:
+  validate-vod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test authenticated VOD API and validation
+        run: node --test worker/tests/*.test.mjs
+      - name: Test safe TMDB merge behavior
+        run: python -m unittest discover -s scripts/tests -v
+      - name: Validate published VOD JSON
+        run: python -c "import json; c=json.load(open('vod/catalog.json',encoding='utf-8')); s=json.load(open('vod/sources.json',encoding='utf-8')); assert isinstance(c.get('movies'),list) and isinstance(c.get('series'),list) and isinstance(s.get('items'),list)"
