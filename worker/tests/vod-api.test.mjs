@@ -90,6 +90,34 @@ test("rejects duplicate catalog IDs before writing to GitHub", async t => {
   assert.match((await response.json()).error, /Duplicate movie id/);
 });
 
+test("source writes enforce the rights status before GitHub commit", async t => {
+  t.after(() => { globalThis.fetch = originalFetch; });
+  const token = await sessionToken(env().SESSION_SECRET);
+  let commits = 0;
+  globalThis.fetch = async () => {
+    commits++;
+    return new Response(JSON.stringify({ content: { sha: "sources-sha-2" } }), {
+      status: 200, headers: { "Content-Type": "application/json" }
+    });
+  };
+  const source = {
+    id: "src-test", catalog_id: "7", content_type: "movie",
+    provider: "Official test provider", source_type: "provider_link",
+    url: "https://example.org/watch/7", rights_status: "unverified", enabled: true
+  };
+  const invalid = await worker.fetch(makeRequest("/github/vod/sources", "PUT", token, {
+    sha: "sources-sha-1", message: "reject unverified", content: b64(JSON.stringify({schemaVersion:1,items:[source]}))
+  }), env());
+  assert.equal(invalid.status, 400);
+  assert.equal(commits, 0);
+  source.rights_status = "official";
+  const valid = await worker.fetch(makeRequest("/github/vod/sources", "PUT", token, {
+    sha: "sources-sha-1", message: "save official", content: b64(JSON.stringify({schemaVersion:1,items:[source]}))
+  }), env());
+  assert.equal(valid.status, 200);
+  assert.equal(commits, 1);
+});
+
 test("rejects missing admin session", async () => {
   const response = await worker.fetch(makeRequest("/github/vod/sources", "GET", null), env());
   assert.equal(response.status, 401);
