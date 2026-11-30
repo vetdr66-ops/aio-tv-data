@@ -2032,6 +2032,24 @@
           "source_url": "https://www.maspero.eg/",
           "status": "user_provided_stream_rights_unverified",
           "notes": "The user supplied this direct HLS URL for Sawt Al Arab. The URL contains a signed Dailymotion token and may expire or rotate. It has not been independently tested in this session. A working stream does not establish permission for commercial redistribution or embedding in AIO_TV; obtain rights confirmation and a stable official stream URL before treating it as commercially cleared."
+        },
+        {
+          "id": "Sharawy_Radio",
+          "name": "اذاعة الشيخ الشعراوي",
+          "country": "Egypt",
+          "country_code": "EG",
+          "region": "Africia",
+          "languages": [
+            "Arabic"
+          ],
+          "categories": [
+            "quran"
+          ],
+          "stream_url": "http://66.45.232.132:9996/;",
+          "format": "",
+          "source": "",
+          "source_url": "",
+          "status": "listed_not_independently_tested"
         }
       ]
     },
@@ -2699,6 +2717,12 @@
       "station_id": "EG_MIDDLE_EAST_RADIO",
       "action": "edit",
       "changed_at": "2026-11-28T17:25:56.218Z"
+    },
+    {
+      "catalog": "radio_arabic_quran",
+      "station_id": "Sharawy_Radio",
+      "action": "add",
+      "changed_at": "2026-11-30T05:26:53.436Z"
     }
   ],
   "ads_revenue": {
