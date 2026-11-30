@@ -2086,6 +2086,24 @@
           "source": "LBI Radio",
           "source_url": "https://www.lbiradio.com/",
           "status": "listed_not_independently_tested"
+        },
+        {
+          "id": "Albal_lb",
+          "name": "راديو عالبال",
+          "country": "Lebanon",
+          "country_code": "LB",
+          "region": "Asia",
+          "languages": [
+            "Arabic"
+          ],
+          "categories": [
+            "music"
+          ],
+          "stream_url": "https://albal-lbnet2.radioca.st/stream.mp3",
+          "format": "MP3",
+          "source": "",
+          "source_url": "",
+          "status": "listed_not_independently_tested"
         }
       ]
     },
@@ -2783,6 +2801,12 @@
       "station_id": "lbi_zaman",
       "action": "add",
       "changed_at": "2026-11-30T07:04:00.589Z"
+    },
+    {
+      "catalog": "radio_arabic_quran",
+      "station_id": "Albal_lb",
+      "action": "add",
+      "changed_at": "2026-11-30T07:12:43.151Z"
     }
   ],
   "ads_revenue": {
