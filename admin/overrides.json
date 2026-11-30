@@ -2050,6 +2050,22 @@
           "source": "",
           "source_url": "",
           "status": "listed_not_independently_tested"
+        },
+        {
+          "id": "bahrain_fm",
+          "name": "اذاعة البحرين FM",
+          "country": "Bahrain",
+          "country_code": "BH",
+          "region": "Asia",
+          "languages": [
+            "Arabic"
+          ],
+          "categories": [],
+          "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:radio-102-3_all/playlist.m3u8",
+          "format": "",
+          "source": "",
+          "source_url": "",
+          "status": "listed_not_independently_tested"
         }
       ]
     },
@@ -2723,6 +2739,12 @@
       "station_id": "Sharawy_Radio",
       "action": "add",
       "changed_at": "2026-11-30T05:26:53.436Z"
+    },
+    {
+      "catalog": "radio_arabic_quran",
+      "station_id": "bahrain_fm",
+      "action": "add",
+      "changed_at": "2026-11-30T05:57:01.069Z"
     }
   ],
   "ads_revenue": {
