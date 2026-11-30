@@ -114,12 +114,22 @@ def stable_tmdb_id(record):
 def merge_records(existing, fresh, media_type):
     records = list(existing)
     positions = {}
+    deduplicated = []
+    seen_records = {}
     for index, record in enumerate(records):
         if not isinstance(record, dict):
             raise ValueError(f"Invalid existing {media_type} entry at index {index}")
         key = stable_tmdb_id(record)
+        if key is not None and key in seen_records:
+            if seen_records[key] == record:
+                print(f"Removed exact duplicate {media_type} TMDB id {key}")
+                continue
+            raise ValueError(f"Conflicting duplicate {media_type} TMDB id {key}; refusing to overwrite")
+        deduplicated.append(record)
         if key is not None:
-            positions.setdefault(key, index)
+            seen_records[key] = record
+            positions[key] = len(deduplicated) - 1
+    records = deduplicated
 
     for incoming in fresh:
         key = stable_tmdb_id(incoming)
