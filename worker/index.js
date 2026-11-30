@@ -224,6 +224,16 @@ function validateVodSources(data) {
          !Number.isInteger(Number(source.episode_number)) || Number(source.episode_number) < 1)) {
       throw new Error("Episode sources need positive season and episode numbers");
     }
+    const rights = source.rights_status || "unverified";
+    if (!["official", "licensed", "unverified", "blocked"].includes(rights)) {
+      throw new Error("Invalid source rights_status");
+    }
+    if (source.enabled === true && rights !== "official" && rights !== "licensed") {
+      throw new Error("Enabled sources must be official or licensed");
+    }
+    if (source.enabled !== undefined && typeof source.enabled !== "boolean") {
+      throw new Error("Source enabled flag must be boolean");
+    }
   }
 }
 
