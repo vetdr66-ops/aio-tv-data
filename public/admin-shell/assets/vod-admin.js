@@ -67,7 +67,7 @@
     if(kind==="catalog")catalogSha=result.sha;else sourcesSha=result.sha;
   }
   function openNew() {
-    selectedId=null;editingEpisode=null;editingSource=null;
+    selectedId=null;editingEpisode=null;editingSource=null;resetEpisodeForm();resetSourceForm();
     byId("vodEditorTitle").textContent="إضافة محتوى جديد";byId("vodId").disabled=false;byId("vodItemType").disabled=false;
     ["vodId","vodTitle","vodDate","vodRating","vodPoster","vodOverview","vodGenres"].forEach(id=>byId(id).value="");
     byId("vodItemType").value="movie";byId("vodDeleteItem").hidden=true;byId("vodEpisodesPanel").hidden=true;
@@ -154,6 +154,12 @@
     const provider=byId("vodSourceProvider").value.trim(),url=byId("vodSourceUrl").value.trim(),target=byId("vodSourceTarget").value,rights=byId("vodSourceRights").value;
     if(!selectedId||!provider||!url)return status("احفظ المحتوى أولًا، ثم أدخل اسم المزود والرابط.",true);
     try{const u=new URL(url);if(!["https:","http:"].includes(u.protocol))throw 0;}catch{return status("رابط المصدر يجب أن يكون HTTP أو HTTPS.",true);}
+    const selectedItem=getItem(selectedId);
+    if(target==="episode"&&!isSeries(selectedItem))return status("مصادر الحلقات لا تُضاف إلا إلى مسلسل.",true);
+    if(target==="episode"){
+      const seasonNo=Number(byId("vodSourceSeason").value),episodeNo=Number(byId("vodSourceEpisode").value);
+      if(!episodes(selectedItem).some(x=>x.season===seasonNo&&x.episode===episodeNo))return status("أضف الموسم والحلقة إلى بيانات المسلسل أولًا.",true);
+    }
     const enabled=byId("vodSourceEnabled").checked&&(rights==="official"||rights==="licensed");
     if(byId("vodSourceEnabled").checked&&!enabled)status("المصدر غير مفعّل لأن حالة الحقوق ليست رسمية أو مرخصة.",true);
     const source=Object.assign({},editingSource?sources.items.find(x=>x.id===editingSource):{},{
