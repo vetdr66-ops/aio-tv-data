@@ -4,7 +4,6 @@ import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import worker from "../index.js";
 
-globalThis.crypto = webcrypto;
 const originalFetch = globalThis.fetch;
 const catalog = {
   schemaVersion: 1,
@@ -19,11 +18,11 @@ async function sessionToken(secret) {
   const payload = Buffer.from(JSON.stringify({
     sub: "admin", aud: "aio-tv-admin-api", iat: now, exp: now + 900
   })).toString("base64url");
-  const key = await crypto.subtle.importKey(
+  const key = await webcrypto.subtle.importKey(
     "raw", new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
   );
-  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
+  const signature = await webcrypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
   return payload + "." + Buffer.from(signature).toString("base64url");
 }
 function makeRequest(path, method, token, body) {
