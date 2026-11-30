@@ -73,3 +73,5 @@ if __name__ == "__main__":
         run_channels()
     else:
         run_cameras()
+
+# CI invokes this bounded runner; source checker modules remain reusable for manual full scans.
