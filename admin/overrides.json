@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T09:24:11.870Z",
+  "updated_at": "2026-12-03T01:00:51.616Z",
   "channels": {
     "AlAlamAlYawm.sa": {
       "display_name": "Mekameleen",
@@ -45,7 +45,31 @@
       "country": "eg"
     },
     "AlQuranAlKareemTV.sa": {
-      "country": "eg"
+      "country": "eg",
+      "categories": [
+        "religious"
+      ],
+      "logo": "",
+      "streams": [
+        {
+          "url": "http://m.live.net.sa:1935/live/quran/gmswf.m3u8",
+          "channel": "AlQuranAlKareemTV.sa"
+        },
+        {
+          "url": "https://www.youtube.com/SaudiQuranTv/live",
+          "channel": "AlQuranAlKareemTV.sa"
+        },
+        {
+          "url": "http://m.live.net.sa:1935/live/quran/playlist.m3u8",
+          "channel": "AlQuranAlKareemTV.sa"
+        },
+        {
+          "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+          "channel": "AlQuranAlKareemTV.sa"
+        }
+      ],
+      "access_status": "",
+      "enabled": true
     },
     "AlSunnahAlNabawiyahTV.sa": {
       "country": "eg"
@@ -800,6 +824,13 @@
       "action": "add_channel",
       "changed_at": "2026-11-30T09:24:11.870Z",
       "new_name": "StoryChannel TV (720p)"
+    },
+    {
+      "channel_id": "AlQuranAlKareemTV.sa",
+      "action": "edit_channel",
+      "changed_at": "2026-12-03T01:00:51.429Z",
+      "new_name": "Al Quran Al Kareem TV",
+      "new_country": "eg"
     }
   ],
   "added_channels": {
