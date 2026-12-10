@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-03T01:00:51.616Z",
+  "updated_at": "2026-12-10T18:59:09.009Z",
   "channels": {
     "AlAlamAlYawm.sa": {
       "display_name": "Mekameleen",
@@ -56,7 +56,7 @@
           "channel": "AlQuranAlKareemTV.sa"
         },
         {
-          "url": "https://www.youtube.com/SaudiQuranTv/live",
+          "url": "https://www.youtube.com/live/IsJTAdC3-Jw?si=crT03qknVpGUJBqC",
           "channel": "AlQuranAlKareemTV.sa"
         },
         {
@@ -829,6 +829,13 @@
       "channel_id": "AlQuranAlKareemTV.sa",
       "action": "edit_channel",
       "changed_at": "2026-12-03T01:00:51.429Z",
+      "new_name": "Al Quran Al Kareem TV",
+      "new_country": "eg"
+    },
+    {
+      "channel_id": "AlQuranAlKareemTV.sa",
+      "action": "edit_channel",
+      "changed_at": "2026-12-10T18:59:09.009Z",
       "new_name": "Al Quran Al Kareem TV",
       "new_country": "eg"
     }
