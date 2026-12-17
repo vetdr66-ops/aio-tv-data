@@ -3035,7 +3035,7 @@
         "provider": "Test أو Custom إن كان متاحًا",
         "unit_id": "",
         "notes": "اختبار ربط Flutter مع Worker",
-        "enabled": false,
+        "enabled": true,
         "updated_at": "2026-11-29T07:40:18.888Z"
       }
     ],
@@ -3080,6 +3080,11 @@
         "action": "placement-toggle",
         "record_id": "home_banner_test",
         "at": "2026-12-17T11:41:54.343Z"
+      },
+      {
+        "action": "placement-toggle",
+        "record_id": "home_banner_test",
+        "at": "2026-12-17T11:42:12.310Z"
       }
     ]
   }
