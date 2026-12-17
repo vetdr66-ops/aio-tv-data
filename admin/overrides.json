@@ -2271,6 +2271,22 @@
           "source": "",
           "source_url": "",
           "status": "listed_not_independently_tested"
+        },
+        {
+          "id": "mc",
+          "name": "مونت كارلو",
+          "country": "France",
+          "country_code": "FR",
+          "region": "Europ",
+          "languages": [
+            "Arabic"
+          ],
+          "categories": [],
+          "stream_url": "https://montecarlodoualiya128k.ice.infomaniak.ch/mc-doualiya.mp3",
+          "format": "mp3",
+          "source": "",
+          "source_url": "",
+          "status": "listed_not_independently_tested"
         }
       ]
     },
@@ -3022,6 +3038,12 @@
       "station_id": "AQ_LRA36",
       "action": "edit",
       "changed_at": "2026-11-30T08:41:24.935Z"
+    },
+    {
+      "catalog": "radio_arabic_quran",
+      "station_id": "mc",
+      "action": "add",
+      "changed_at": "2026-12-17T11:46:57.066Z"
     }
   ],
   "ads_revenue": {
