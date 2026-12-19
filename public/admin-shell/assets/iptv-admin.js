@@ -117,6 +117,7 @@ function iptvCloseEditor(){
 }
 async function iptvSave(event){
  event.preventDefault();
+ const isEdit=!!iptvSelectedId;
  const name=document.getElementById("iptvName").value.trim();
  const server_url=document.getElementById("iptvServer").value.trim();
  const username=document.getElementById("iptvUsername").value.trim();
@@ -135,7 +136,7 @@ async function iptvSave(event){
   }
   iptvCloseEditor();
   await iptvLoad();
-  iptvStatus(iptvSelectedId?"تم تحديث الحساب.":"تمت إضافة الحساب بنجاح.");
+  iptvStatus(isEdit?"تم تحديث الحساب.":"تمت إضافة الحساب بنجاح.");
  }catch(error){
   iptvStatus("فشل حفظ الحساب: "+(error.message||String(error)),true);
  }finally{save.disabled=false;}
